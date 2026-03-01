@@ -3,6 +3,7 @@ import express from "express";
 import cors from "cors";
 import * as trpcExpress from "@trpc/server/adapters/express";
 import { appRouter } from "./server/index";
+import { createContext } from "./server/trpc";
 
 const app = express();
 
@@ -13,6 +14,7 @@ app.use(
   "/trpc",
   trpcExpress.createExpressMiddleware({
     router: appRouter,
+    createContext,
   }),
 );
 

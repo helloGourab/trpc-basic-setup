@@ -23,6 +23,7 @@ export const db = {
       { id: "2", name: "Jane Smith", email: "jane@example.com" },
     ] as User[],
     findMany: () => db.user.data,
+    findById: (id: string) => db.user.data.find((u) => u.id === id),
     create: (name: string, email: string) => {
       const user = { id: String(db.user.data.length + 1), name, email };
       db.user.data.push(user);
